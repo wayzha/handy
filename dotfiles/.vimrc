@@ -19,7 +19,12 @@ call plug#begin()
 " Make sure you use single quotes
 Plug 'christoomey/vim-tmux-navigator'
 Plug 'stephpy/vim-yaml'
-Plug 'neoclide/coc.nvim', { 'branch': 'release' }
+" coc.nvim requires Vim >= 9.0.0438 and Node.js
+let g:use_coc = has('nvim-0.8.0') || has('patch-9.0.0438')
+let g:use_coc = g:use_coc && executable('node')
+if g:use_coc
+  Plug 'neoclide/coc.nvim', { 'branch': 'release' }
+endif
 Plug 'preservim/nerdtree', { 'on': 'NERDTreeToggle' }
 call plug#end()
 
@@ -390,6 +395,7 @@ endfunction
 " Refer to: https://github.com/neoclide/coc.nvim
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " https://raw.githubusercontent.com/neoclide/coc.nvim/master/doc/coc-example-config.vim
+if g:use_coc
 
 " May need for Vim (not Neovim) since coc.nvim calculates byte offset by count
 " utf-8 byte sequence
@@ -551,6 +557,7 @@ nnoremap <silent><nowait> <space>j  :<C-u>CocNext<CR>
 nnoremap <silent><nowait> <space>k  :<C-u>CocPrev<CR>
 " Resume latest coc list
 nnoremap <silent><nowait> <space>p  :<C-u>CocListResume<CR>
+endif
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
