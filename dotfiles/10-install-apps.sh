@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-APPS=("tmux" "zsh" "curl" "jq")
+APPS=("tmux" "zsh" "curl" "jq" "vim")
 for APP in "${APPS[@]}"; do
     if [[ $(command -v "$APP") != "" ]]; then
         echo "$APP exists..."
