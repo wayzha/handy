@@ -60,8 +60,9 @@ plugins=(
 # force CLI color
 export CLICOLOR_FORCE=0
 
-# enable tmux autostart
-ZSH_TMUX_AUTOSTART=true
+# enable tmux autostart (let ~/.tmux.conf handle default-terminal instead of omz's tmux.only.conf)
+[[ -t 0 && -t 1 ]] && ZSH_TMUX_AUTOSTART=true
+ZSH_TMUX_FIXTERM=false
 
 # load oh-my-zsh if that's not launched from vscode
 [[ "$TERM_PROGRAM" != "vscode" ]] && source $ZSH/oh-my-zsh.sh

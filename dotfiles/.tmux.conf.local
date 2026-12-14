@@ -346,6 +346,8 @@ set -g mode-keys vi
 # Layer 1 (iTerm2 -CC) doesn't need prefix at all (iTerm handles everything).
 # Layer 2 (SSH remote) uses C-a.
 set -gu prefix2
+unbind C-a
+unbind C-b
 set -g prefix C-a
 bind C-a send-prefix
 
@@ -399,7 +401,6 @@ tmux_conf_uninstall_plugins_on_reload=false
 
 # -- my plugins
 set -g @plugin 'christoomey/vim-tmux-navigator'
-run '~/.tmux/plugins/tpm/tpm'
 
 
 # -- custom variables ----------------------------------------------------------
