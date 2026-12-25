@@ -268,9 +268,9 @@ if [[ -f ~/.zshrc_kali_mark && -f ~/.zshrc_kali ]]; then
 fi
 
 # source .zshrc_local if it exists
-if [[ -f  ~/.zshrc_local ]]; then
-  source ~/.zshrc_local
-fi
+#if [[ -f  ~/.zshrc_local ]]; then
+#  source ~/.zshrc_local
+#fi
 
 # bun completions
 [ -s "/Users/I047794/.bun/_bun" ] && source "/Users/I047794/.bun/_bun"
