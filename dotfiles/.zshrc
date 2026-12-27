@@ -187,7 +187,7 @@ function base64url_decode {
 
 # Configure K8S
 if [[ -d $HOME/.kube ]]; then
-  # export KUBECONFIG=`ls -p $HOME/.kube/*.yaml | tr '\n' ':'`
+  export KUBECONFIG=`ls -p $HOME/.kube/*.yaml | tr '\n' ':'`
 
 	alias k='kubecolor'
 	alias kx='kubectx'
