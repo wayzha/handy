@@ -36,7 +36,8 @@ _tun-rdp() {
     echo "full address:s:127.0.0.1:$port"
     [[ -n "$rdp_user" ]] && echo "username:s:$rdp_user"
     echo "prompt for credentials on client:i:1"
-    echo "dynamic resolution:i:1"
+    echo "session bpp:i:32"
+    echo "smart sizing:i:1"
   } > "$rdp_file" || return 1
   existing_pid=$(lsof -tiTCP:"$port" -sTCP:LISTEN 2>/dev/null | head -n1)
   if [[ -z "$existing_pid" ]] || ! ps -p "$existing_pid" -o args= 2>/dev/null | grep -Fq -- "-L $port:127.0.0.1:3389 $host"; then
