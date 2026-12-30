@@ -27,6 +27,26 @@ _tun-vnc() {
 tun-vnc1() { _tun-vnc 5901 "$@"; }
 tun-vnc2() { _tun-vnc 5902 "$@"; }
 
+_tun-rdp() {
+  local port=$1 host=${2:?usage: tun-rdp1|tun-rdp2 <host>}
+  local tmp=${TMPDIR:-/tmp}
+  local rdp_user rdp_file="${tmp%/}/${host}-${port}.rdp" existing_pid
+  rdp_user=$(ssh -G "$host" 2>/dev/null | awk '/^user / {print $2; exit}')
+  {
+    echo "full address:s:127.0.0.1:$port"
+    [[ -n "$rdp_user" ]] && echo "username:s:$rdp_user"
+    echo "prompt for credentials on client:i:1"
+    echo "dynamic resolution:i:1"
+  } > "$rdp_file" || return 1
+  existing_pid=$(lsof -tiTCP:"$port" -sTCP:LISTEN 2>/dev/null | head -n1)
+  if [[ -z "$existing_pid" ]] || ! ps -p "$existing_pid" -o args= 2>/dev/null | grep -Fq -- "-L $port:127.0.0.1:3389 $host"; then
+    ssh -f -o ExitOnForwardFailure=yes -L "$port:127.0.0.1:3389" "$host" sleep 60 || return 1
+  fi
+  open -a "Windows App" "$rdp_file"
+}
+tun-rdp1() { _tun-rdp 3801 "$@"; }
+tun-rdp2() { _tun-rdp 3802 "$@"; }
+
 function lcl {
   LIST_NAME="net.zhangw"
   [ -n "$1" ] && LIST_NAME=$1
